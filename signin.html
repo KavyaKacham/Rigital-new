@@ -358,6 +358,7 @@ svg{display:block;}
 
 </div>
 
+<script src="js/user-session.js"></script>
 <script>
   // Toggle password visibility
   document.querySelectorAll('.field-toggle').forEach(function(btn){
@@ -377,6 +378,8 @@ svg{display:block;}
   // Handle sign in submit
   document.querySelector('form').addEventListener('submit', function(e){
     e.preventDefault();
+    var email = document.getElementById('email').value;
+    if (window.RigitalUser) window.RigitalUser.setFromEmail(email);
     // TODO: replace with real authentication call
     window.location.href = 'dashboard.html';
   });

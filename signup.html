@@ -378,6 +378,7 @@ svg{display:block;}
 
 </div>
 
+<script src="js/user-session.js"></script>
 <script>
   // Toggle password visibility
   document.querySelectorAll('.field-toggle').forEach(function(btn){
@@ -404,6 +405,8 @@ svg{display:block;}
       alert("Passwords don't match.");
       return;
     }
+    var fullName = document.getElementById('name').value;
+    if (window.RigitalUser) window.RigitalUser.set(fullName);
     // TODO: replace with real account-creation call
     window.location.href = 'dashboard.html';
   });
